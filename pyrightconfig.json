@@ -1,0 +1,13 @@
+{
+    "pythonVersion": "3.14",
+    "pythonPlatform": "Windows",
+    "venvPath": "C:\\Python314",
+    "executionEnvironments": [
+        {
+            "root": "."
+        }
+    ],
+    "reportMissingImports": false,
+    "reportMissingModuleSource": false,
+    "typeCheckingMode": "off"
+}

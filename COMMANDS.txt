@@ -1,0 +1,106 @@
+====================================================================
+  SMART PARKING SPACE ALLOCATION - TERMINAL COMMANDS
+====================================================================
+
+STEP 1 - Open terminal and go to project folder
+--------------------------------------------------
+cd "C:\Users\PRIYANSHU\OneDrive\Desktop\ARL\smart_parking_rl"
+
+
+STEP 2 - Set encoding (run this once per terminal session)
+----------------------------------------------------------
+$env:PYTHONIOENCODING="utf-8"
+
+
+====================================================================
+  MAIN COMMANDS
+====================================================================
+
+1. RUN UNIT TESTS (check everything works)
+------------------------------------------
+python -m pytest tests/ -v
+
+
+2. TRAIN THE RL AGENT (default settings)
+-----------------------------------------
+python main.py --mode train
+
+
+3. EVALUATE: RL vs TRADITIONAL (after training)
+------------------------------------------------
+python main.py --mode evaluate
+
+
+4. FULL PIPELINE: Train + Evaluate + All 7 Plots
+-------------------------------------------------
+python main.py --mode all
+
+
+5. DEMO: ONE VEHICLE ALLOCATION
+--------------------------------
+python main.py --mode demo
+
+
+6. LAUNCH STREAMLIT DASHBOARD
+-------------------------------
+streamlit run dashboard/app.py
+
+Then open browser at:  http://localhost:8501
+Press Ctrl+C to stop the dashboard.
+
+
+7. INTERACTIVE MENU LAUNCHER
+------------------------------
+python run.py
+
+
+====================================================================
+  CUSTOM TRAINING OPTIONS
+====================================================================
+
+Train with custom lot size and episodes:
+python main.py --mode all --rows 5 --cols 5 --vehicles 15 --episodes 1000
+
+Train only (no evaluation):
+python main.py --mode train --episodes 2000
+
+Change random seed:
+python main.py --mode all --seed 99
+
+
+====================================================================
+  ALL AVAILABLE ARGUMENTS FOR main.py
+====================================================================
+
+  --mode       train / evaluate / all / demo
+  --episodes   number of training episodes   (default: 1000)
+  --rows       parking lot rows              (default: 3)
+  --cols       parking lot columns           (default: 3)
+  --vehicles   vehicles per episode          (default: 20)
+  --seed       random seed                   (default: 42)
+
+
+====================================================================
+  OUTPUT LOCATIONS
+====================================================================
+
+Trained Q-table  ->  models/q_table.pkl
+Generated plots  ->  results/plots/
+  01_training_rewards.png
+  02_epsilon_decay.png
+  03_search_distance_training.png
+  04_congestion_training.png
+  05_utilisation_training.png
+  06_comparison.png
+  07_parking_lot.png
+
+
+====================================================================
+  QUICK START (copy-paste these 3 lines)
+====================================================================
+
+cd "C:\Users\PRIYANSHU\OneDrive\Desktop\ARL\smart_parking_rl"
+$env:PYTHONIOENCODING="utf-8"
+python main.py --mode all
+
+====================================================================
